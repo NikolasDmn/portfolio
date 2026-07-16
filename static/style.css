@@ -61,8 +61,9 @@ body {
   padding-top: 1rem;
 }
 
-/* very short viewports (phone landscape): fall back to normal page scroll */
-@media (max-height: 420px) {
+/* very short viewports: fall back to normal page scroll. Landscape-only so a
+   virtual keyboard shrinking the portrait viewport can't flip layout modes */
+@media (max-height: 420px) and (orientation: landscape) {
   body { height: auto; min-height: 100svh; overflow: auto; }
   .term { height: auto; }
 }
@@ -167,7 +168,8 @@ body:has(#cmd:focus) .statusbar::before {
 .banner {
   color: var(--amber);
   line-height: 1.2;
-  font-size: min(15px, 1.5vw + 4px);
+  /* 63 chars must fit the pane: char ≈ 0.6em, pane ≈ 100vw - chrome */
+  font-size: min(15px, calc((100vw - 72px) / 38));
   overflow-x: auto;
   margin-bottom: 1.25rem;
 }
@@ -211,7 +213,11 @@ main {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 1ch; /* clearance so text never sits under the scrollbar */
+}
+/* clearance for the classic scrollbar — desktop only; on mobile the bars are
+   overlays and the extra padding just de-centers the content */
+@media (hover: hover) and (pointer: fine) {
+  .pane-scroll { padding-right: 1ch; }
 }
 
 /* scrollbar as a TUI gutter: dashed rail, solid block thumb.
@@ -223,26 +229,30 @@ main {
     scrollbar-color: var(--dim) var(--panel);
   }
 }
-.term *::-webkit-scrollbar { width: 8px; height: 8px; }
-.term *::-webkit-scrollbar-track {
-  /* 2px dashed center line, like a ┆ rail */
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--border) 0 5px,
-    transparent 5px 11px
-  );
-  background-clip: content-box;
-  border-left: 3px solid transparent;
-  border-right: 3px solid transparent;
-}
-.term *::-webkit-scrollbar-thumb {
-  background: var(--dim);
-}
-.term *::-webkit-scrollbar-thumb:hover {
-  background: var(--amber);
-}
-.term *::-webkit-scrollbar-corner {
-  background: transparent;
+/* desktop only — custom webkit scrollbars disable mobile's auto-hiding
+   overlay bars, leaving permanent bars on every scrollable */
+@media (hover: hover) and (pointer: fine) {
+  .term *::-webkit-scrollbar { width: 8px; height: 8px; }
+  .term *::-webkit-scrollbar-track {
+    /* 2px dashed center line, like a ┆ rail */
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--border) 0 5px,
+      transparent 5px 11px
+    );
+    background-clip: content-box;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+  }
+  .term *::-webkit-scrollbar-thumb {
+    background: var(--dim);
+  }
+  .term *::-webkit-scrollbar-thumb:hover {
+    background: var(--amber);
+  }
+  .term *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
 }
 
 h1, h2 {
@@ -379,4 +389,54 @@ ul.plain li::before { content: "· "; color: var(--dim); }
   .statusbar .hints-extra { display: none; }
   .kv { grid-template-columns: 1fr; }
   .kv dt::after { content: ":"; }
+
+  /* full-bleed: the pane IS the screen, no outer strip */
+  .term { width: 100%; padding-top: 0.5rem; }
+  main { border-left: none; border-right: none; }
+  .statusbar { border-left: none; border-right: none; margin-bottom: 0; }
+  .banner { font-size: min(15px, calc((100vw - 44px) / 38)); }
+
+  /* nothing may push the pane sideways: long tokens (urls, emails) break,
+     the pane never scrolls horizontally, meta lines may wrap */
+  main { overflow-wrap: anywhere; min-width: 0; }
+  .pane-scroll { overflow-x: hidden; }
+  .repo-meta { white-space: normal; }
+
+  /* hard clamp: the app can never exceed the viewport */
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .term { max-width: 100%; min-width: 0; }
+  #scrollback { overflow-x: hidden; }
+}
+
+/* narrow screens: shed prompt-label parts so the input keeps room */
+@media (max-width: 640px) {
+  .prompt.live label .path { display: none; }
+}
+@media (max-width: 400px) {
+  .prompt.live label .user { display: none; }
+}
+
+/* ── touch devices ───────────────────────────── */
+.hints-touch { display: none; }
+@media (pointer: coarse) {
+  /* keyboard hints are lies on touch — swap for the one action that works */
+  .statusbar .hints { display: none; }
+  .hints-touch { display: inline; }
+  body:has(#cmd:focus) .hints-touch { display: none; }
+  body:has(#cmd:focus) .statusbar::before {
+    content: "-- cmd --  enter runs it";
+  }
+
+  /* sub-16px inputs make iOS Safari zoom the page on focus */
+  .prompt.live input {
+    font-size: 16px;
+    appearance: none;
+    border-radius: 0;
+  }
+  /* caret measures position in its own ch — must match the input's font */
+  .prompt.live .caret { font-size: 16px; }
+
+  /* bigger tap targets */
+  .tabs a { padding: 0.25rem 1ch; }
+  #themetoggle { padding: 0.15rem 0.5ch; }
 }
