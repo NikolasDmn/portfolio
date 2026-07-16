@@ -1,0 +1,55 @@
+# Compose for the homelab (server-docker-compose style).
+# Copy this dir's contents to server-docker-compose/portfolio/ as docker-compose.yaml.
+#
+# No traefik here on purpose — exposed via a Cloudflare tunnel instead:
+# point the tunnel's service at http://localhost:47474 (or http://portfolio:8080
+# if cloudflared runs as a container on main-net).
+#
+# Expected .env vars:
+#   GITHUB_TOKEN      - classic PAT, no scopes (pinned repos)
+#   PORTFOLIO_DOMAIN  - the tunnel's public domain (used for glance/kuma links)
+#   CONTENT_PATH      - host path to the content/ dir (profile.toml, experience.toml)
+#
+# Content updates: edit the TOML files at CONTENT_PATH, refresh — no restart.
+# Code updates: push to git -> Actions builds image -> docker compose pull && up -d
+
+services:
+  portfolio:
+    image: ghcr.io/nikolasdmn/portfolio:latest
+    restart: unless-stopped
+    networks:
+      - main-net
+    ports:
+      - 47474:8080
+    env_file:
+      - .env
+    environment:
+      BIND: 0.0.0.0:8080
+    volumes:
+      - ${CONTENT_PATH}:/app/content:ro
+    labels:
+      glance.name: Portfolio
+      glance.icon: si:rust
+      glance.description: Portfolio site
+      glance.id: portfolio
+      glance.category: Exposed
+      glance.url: https://${PORTFOLIO_DOMAIN}
+
+      # --- Internal ---
+      kuma.portfolio.http.name: Portfolio
+      kuma.portfolio.http.parent_name: exposed
+      kuma.portfolio.http.url: http://portfolio:8080
+      kuma.portfolio.http.interval: 60
+      kuma.portfolio.http.retry_interval: 30
+      kuma.portfolio.http.max_retries: 3
+      kuma.portfolio.http.notification_name_list: '["discordi"]'
+
+      # --- Exposed ---
+      kuma.portfoliopublic.http.name: Portfolio Public
+      kuma.portfoliopublic.http.parent_name: exposed
+      kuma.portfoliopublic.http.url: https://${PORTFOLIO_DOMAIN}
+      kuma.portfoliopublic.http.notification_name_list: '["discord"]'
+
+networks:
+  main-net:
+    external: true
