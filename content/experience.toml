@@ -13,6 +13,7 @@ bullets = [
   "Download clients fully isolated inside VPN network namespaces (Gluetun/WireGuard); private internal networks for service-to-service traffic.",
   "Uptime monitoring and dashboard auto-register services from container labels (Uptime Kuma + AutoKuma, Glance).",
   "Everything reproducible: per-service docker-compose with documented READMEs, secrets in env files.",
+  "(also serves the website you are reading right now)",
 ]
 tech = ["docker compose", "truenas", "traefik", "networking", "linux"]
 
