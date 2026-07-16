@@ -1,0 +1,81 @@
+# Professional experience — edit this file, refresh the page. No rebuild needed.
+# Each [[entry]] is one job/position, shown top to bottom in this order.
+# `summary` (dim context line), `bullets`, and `tech` are optional.
+
+[[entry]]
+role = "Self-Hosted Homelab"
+org = "personal project"
+summary = "TrueNAS server with RAID storage, 16 dockerized services, one obsession"
+period = "2023 — present"
+bullets = [
+  "Run my own home server: media streaming (Jellyfin, Navidrome), photo backup (Immich), password manager (Vaultwarden), network-wide ad-blocking DNS (Pi-hole), the full *arr stack, and more.",
+  "Traefik as single ingress with automatic Let's Encrypt TLS (Cloudflare DNS-01) and label-driven service discovery.",
+  "Download clients fully isolated inside VPN network namespaces (Gluetun/WireGuard); private internal networks for service-to-service traffic.",
+  "Uptime monitoring and dashboard auto-register services from container labels (Uptime Kuma + AutoKuma, Glance).",
+  "Everything reproducible: per-service docker-compose with documented READMEs, secrets in env files.",
+]
+tech = ["docker compose", "truenas", "traefik", "networking", "linux"]
+
+[[entry]]
+role = "Systems Integration & Mechatronics"
+org = "RoboTeam Twente"
+summary = "student team building an autonomous Mars rover for the European Rover Challenge"
+period = "May 2026 — Jul 2026"
+location = "Enschede, NL · on-site"
+bullets = [
+  "Switched hats from firmware lead to full hands-on: component and wire selection, soldering, data and power wiring, some mechanical work.",
+  "Designed the rover's CAN wiring architecture — interchangeable connectors over CAT cabling, so the harness stays modular and maintainable.",
+  "Wired the power-distribution system; extensive soldering and electronics assembly.",
+  "Integrated and debugged the steering system during electromechanical bring-up.",
+]
+tech = ["harness design", "soldering", "power distribution", "CAN"]
+
+[[entry]]
+role = "Lead Embedded Software Engineer"
+org = "RoboTeam Twente"
+period = "Sep 2025 — Aug 2026"
+location = "Enschede, NL · on-site"
+bullets = [
+  "Owned the rover's firmware architecture end to end; set code standards for the 5-person firmware team.",
+  "Built an event-driven inter-board messaging layer over multi-bus CAN — 4 distributed STM32 boards, designed to scale to more.",
+  "Real-time motor control at ~1 kHz for the drive and robotic-arm subsystems.",
+  "Wrote a dynamic embedded UI framework driving the onboard display and live debugging interface.",
+  "Everything shipped as modular, hardware-agnostic, unit-tested C libraries.",
+]
+tech = ["c", "stm32", "freertos", "can", "unit testing"]
+
+[[entry]]
+role = "Finance Manager"
+org = "RoboTeam Twente"
+period = "Sep 2025 — Aug 2026"
+location = "Enschede, NL"
+bullets = [
+  "Owned the budget and financial planning for a 25+ person student team — a nearly six-figure budget.",
+  "Drove resourcing and spending decisions; delegated across the team and held deliverables to deadlines.",
+]
+tech = ["budgeting", "planning", "leadership"]
+
+[[entry]]
+role = "Teaching Assistant"
+org = "University of Twente"
+period = "May 2026"
+location = "Enschede, NL · part-time"
+bullets = [
+  "Lab TA for the Embedded Architecture and Tools course, BSc Technical Computer Science.",
+  "Mentored students through embedded lab assignments, concept to working implementation on real hardware.",
+  "One-on-one debugging help and code feedback on low-level and real-time programming.",
+  "Assessed lab work and gave constructive feedback on engineering fundamentals.",
+]
+tech = ["teaching", "mentoring", "embedded systems"]
+
+[[entry]]
+role = "Freelance Web Developer"
+org = "Cloud Daily Eatery — cloudcafe.gr"
+summary = "café in Maroussi, Athens"
+period = "Summer 2025"
+location = "remote"
+bullets = [
+  "Designed and built the café's website end to end: menu, catering, hours and location — in Greek.",
+  "WordPress on the client's hosting, integrated with the MenuLab menu platform, maintainable by the owners themselves.",
+]
+tech = ["wordpress", "web design"]

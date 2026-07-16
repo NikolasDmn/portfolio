@@ -1,0 +1,32 @@
+# systemd unit for the portfolio server.
+# Install:
+#   sudo mkdir -p /opt/portfolio /etc/portfolio
+#   copy: target/release/portfolio, content/, static/  ->  /opt/portfolio/
+#   echo 'GITHUB_TOKEN=ghp_xxx' | sudo tee /etc/portfolio/env
+#   sudo chmod 600 /etc/portfolio/env
+#   sudo cp deploy/portfolio.service /etc/systemd/system/
+#   sudo systemctl enable --now portfolio
+
+[Unit]
+Description=portfolio site (rust/axum)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/portfolio
+ExecStart=/opt/portfolio/portfolio
+EnvironmentFile=/etc/portfolio/env
+Environment=BIND=127.0.0.1:8080
+Restart=on-failure
+RestartSec=2
+
+# sandboxing — the process only ever reads its own directory
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/opt/portfolio
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+# Personal info — edit this file, refresh the page. No rebuild needed.
+# `about` paragraphs render in order. Every key under [facts] becomes a row on
+# the about page. Every key under [links] becomes a contact row AND a
+# `curl <key>` target in the prompt (email gets mailto:).
+
+name = "Nikolaos Diamantopoulos"
+
+about = [
+  "I'm Nikolas — Technical Computer Science student at the University of Twente and embedded software engineer. I like building things close to the metal: firmware, motor control, CAN buses, and the occasional web thing like this site (Rust + vanilla JS, no framework).",
+  "I'm in my final year at Twente, working through a Bio-Robotics minor and my bachelor's thesis. Last season I led embedded software at RoboTeam Twente, building an autonomous rover for the European Rover Challenge — and finished it by trading the keyboard for a soldering iron on the rover's system integration. Off the clock it's Linux, Neovim, and one too many side projects in Rust.",
+]
+
+[facts]
+role = "embedded software engineer"
+location = "Enschede, Netherlands"
+likes = "embedded systems, rust, linux, neovim, robotics, CAN buses"
+
+[links]
+email = "diamantonikolas@gmail.com"
+github = "https://github.com/NikolasDmn"
+linkedin = "https://www.linkedin.com/in/nikolas-diamantopoulos-0502a0239"

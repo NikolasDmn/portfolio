@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NikolasDmn — repos</title>
+  <meta name="description" content="Pinned GitHub repositories of NikolasDmn, live from the GitHub API.">
+  <meta property="og:title" content="NikolasDmn — repos">
+  <meta property="og:description" content="Pinned GitHub repositories of NikolasDmn, live from the GitHub API.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314171c'/%3E%3Ctext x='10' y='45' font-family='monospace' font-size='32' font-weight='bold' fill='%23d7a65f'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="repos">
+  <div class="term">
+    <nav class="tabs" aria-label="pages">
+      <a href="/"><span class="key">1:</span>about</a>
+      <a href="/experience"><span class="key">2:</span>experience</a>
+      <a href="/repos" aria-current="page"><span class="key">3:</span>repos</a>
+    </nav>
+
+    <main>
+      <div class="pane-scroll">
+      <h1>repos</h1>
+      <p class="dim" id="repo-source"></p>
+      <div id="content"><p class="notice">loading…</p></div>
+      </div>
+      <div id="scrollback" aria-live="polite"></div>
+      <form id="promptform" class="prompt live">
+        <label for="cmd"><span class="user">NikolasDmn@vps</span>:<span class="path">~/portfolio</span> $&nbsp;</label>
+        <span class="cmdbox"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="git remote show" aria-label="shell command, try help"><span class="caret" aria-hidden="true"></span></span>
+      </form>
+    </main>
+
+    <footer class="statusbar">
+      <span class="hints"><span class="key">1-3</span> switch page · <span class="key">/</span> prompt <span class="hints-extra">· <span class="key">j/k</span> scroll · <span class="key">g/G</span> top/bottom</span></span>
+      <span class="sbright"><button id="themetoggle" aria-label="switch color theme">[light]</button><span id="clock"></span></span>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

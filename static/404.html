@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NikolasDmn — 404</title>
+  <meta name="description" content="404 — no such file or directory.">
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314171c'/%3E%3Ctext x='10' y='45' font-family='monospace' font-size='32' font-weight='bold' fill='%23d7a65f'%3E%3E_%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="404">
+  <div class="term">
+    <nav class="tabs" aria-label="pages">
+      <a href="/"><span class="key">1:</span>about</a>
+      <a href="/experience"><span class="key">2:</span>experience</a>
+      <a href="/repos"><span class="key">3:</span>repos</a>
+    </nav>
+
+    <main>
+      <div class="pane-scroll">
+        <h1>404</h1>
+        <p><span class="err">bash: cd: <span id="errpath">that</span>: No such file or directory</span></p>
+        <p class="dim">try <a href="/">cd ~</a>, or ask the prompt below for <span class="ok">help</span>.</p>
+      </div>
+      <div id="scrollback" aria-live="polite"></div>
+      <form id="promptform" class="prompt live">
+        <label for="cmd"><span class="user">NikolasDmn@vps</span>:<span class="path">~/portfolio</span> $&nbsp;</label>
+        <span class="cmdbox"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="cd ~" aria-label="shell command, try help"><span class="caret" aria-hidden="true"></span></span>
+      </form>
+    </main>
+
+    <footer class="statusbar">
+      <span class="hints"><span class="key">1-3</span> switch page · <span class="key">/</span> prompt <span class="hints-extra">· <span class="key">j/k</span> scroll · <span class="key">g/G</span> top/bottom</span></span>
+      <span class="sbright"><button id="themetoggle" aria-label="switch color theme">[light]</button><span id="clock"></span></span>
+    </footer>
+  </div>
+  <script>document.getElementById("errpath").textContent = location.pathname;</script>
+  <script src="/app.js"></script>
+</body>
+</html>
