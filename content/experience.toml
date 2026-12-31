@@ -3,25 +3,22 @@
 # `summary` (dim context line), `bullets`, and `tech` are optional.
 
 [[entry]]
-role = "Self-Hosted Homelab"
-org = "personal project"
-summary = "TrueNAS server with RAID storage, 16 dockerized services, one obsession"
-period = "2023 — present"
+role = "Advisory Board Member"
+org = "RoboTeam Twente"
+period = "Sep 2026 — present"
+location = "Enschede, NL"
 bullets = [
-  "Run my own home server: media streaming (Jellyfin, Navidrome), photo backup (Immich), password manager (Vaultwarden), network-wide ad-blocking DNS (Pi-hole), the full *arr stack, and more.",
-  "Traefik as single ingress with automatic Let's Encrypt TLS (Cloudflare DNS-01) and label-driven service discovery.",
-  "Download clients fully isolated inside VPN network namespaces (Gluetun/WireGuard); private internal networks for service-to-service traffic.",
-  "Uptime monitoring and dashboard auto-register services from container labels (Uptime Kuma + AutoKuma, Glance).",
-  "Everything reproducible: per-service docker-compose with documented READMEs, secrets in env files.",
-  "(also serves the website you are reading right now)",
+  "Meet monthly with the team's current management to discuss their work and advise them.",
 ]
-tech = ["docker compose", "truenas", "traefik", "networking", "linux"]
+tech = [
+  "mentoring",
+]
 
 [[entry]]
 role = "Systems Integration & Mechatronics"
 org = "RoboTeam Twente"
 summary = "student team building an autonomous Mars rover for the European Rover Challenge"
-period = "May 2026 — Jul 2026"
+period = "May 2026 — Sep 2026"
 location = "Enschede, NL · on-site"
 bullets = [
   "Switched hats from firmware lead to full hands-on: component and wire selection, soldering, data and power wiring, some mechanical work.",
@@ -32,10 +29,11 @@ bullets = [
 tech = ["harness design", "soldering", "power distribution", "CAN"]
 
 [[entry]]
-role = "Lead Embedded Software Engineer"
+role = "Chief Embedded Engineer"
 org = "RoboTeam Twente"
-period = "Sep 2025 — Aug 2026"
+period = "Sep 2025 — Sep 2026"
 location = "Enschede, NL · on-site"
+summary = "embedded subteam of a Mars rover competing in the European Rover Challenge"
 bullets = [
   "Owned the rover's firmware architecture end to end; set code standards for the 5-person firmware team.",
   "Built an event-driven inter-board messaging layer over multi-bus CAN — 4 distributed STM32 boards, designed to scale to more.",
@@ -48,7 +46,7 @@ tech = ["c", "stm32", "freertos", "can", "unit testing"]
 [[entry]]
 role = "Finance Manager"
 org = "RoboTeam Twente"
-period = "Sep 2025 — Aug 2026"
+period = "Sep 2025 — Sep 2026"
 location = "Enschede, NL"
 bullets = [
   "Owned the budget and financial planning for a 25+ person student team — a nearly six-figure budget.",
@@ -62,7 +60,7 @@ org = "University of Twente"
 period = "May 2026"
 location = "Enschede, NL · part-time"
 bullets = [
-  "Lab TA for the Embedded Architecture and Tools course, BSc Technical Computer Science.",
+  "Lab TA for the Embedded Architecture and Techniques course, BSc Technical Computer Science.",
   "Mentored students through embedded lab assignments, concept to working implementation on real hardware.",
   "One-on-one debugging help and code feedback on low-level and real-time programming.",
   "Assessed lab work and gave constructive feedback on engineering fundamentals.",
@@ -71,12 +69,160 @@ tech = ["teaching", "mentoring", "embedded systems"]
 
 [[entry]]
 role = "Freelance Web Developer"
-org = "Cloud Daily Eatery — cloudcafe.gr"
-summary = "café in Maroussi, Athens"
+org = "Dandolou I.K.E. — dandolou.com"
+summary = "communications consultancy in Athens"
+period = "Summer 2026"
+bullets = [
+  "Built the public website covering the consultancy's services, company disclosures and contacts.",
+  "A lightweight Greek-language site in HTML, CSS and JavaScript, deployed with Docker behind Cloudflare Tunnel.",
+]
+tech = [
+  "html",
+  "css",
+  "javascript",
+  "docker",
+]
+
+[[entry]]
+role = "Freelance Web Developer"
+org = "WordPress website for a café"
 period = "Summer 2025"
 location = "remote"
 bullets = [
-  "Designed and built the café's website end to end: menu, catering, hours and location — in Greek.",
-  "WordPress on the client's hosting, integrated with the MenuLab menu platform, maintainable by the owners themselves.",
+  "Designed and built the site end to end, in Greek: menus, locations and showcase pages.",
 ]
-tech = ["wordpress", "web design"]
+tech = [
+  "wordpress",
+  "web design",
+]
+
+[[entry]]
+role = "Web Developer"
+org = "Bellettrie"
+summary = "web committee of the University of Twente's student library association"
+period = "Oct 2024 — Jun 2025"
+location = "Enschede, NL"
+bullets = [
+  "Built and maintained the association's website.",
+  "Backend in Django, frontend with Tailwind and Bootstrap.",
+]
+tech = [
+  "django",
+  "tailwind",
+  "bootstrap",
+]
+
+[[entry]]
+role = "Technical Support"
+org = "Evexis Group"
+period = "Jun 2021 — Sep 2021"
+location = "Blagoevgrad, Bulgaria"
+bullets = [
+  "Maintained the company's computers and servers.",
+  "Built a database of the company's products and organised contracts and customer records in spreadsheets.",
+  "Trained the director to use spreadsheets.",
+]
+tech = [
+  "it support",
+  "databases",
+]
+
+[[education]]
+role = "Bachelor of Technical Computer Science"
+org = "University of Twente"
+period = "Sep 2022 — present"
+location = "Enschede, NL"
+
+[[project]]
+role = "Self-Hosted Homelab"
+org = "TrueNAS SCALE · ZFS · Docker Compose"
+period = "2023 — present"
+bullets = [
+  "Grew a self-hosted setup over more than three years, from a single Raspberry Pi to a TrueNAS SCALE server with ZFS storage.",
+  "Run 35 applications (90+ containers) with Docker Compose behind a Traefik reverse proxy.",
+  "Single sign-on across services, automated monitoring with 50+ checks and alerts.",
+  "Encrypted off-site backups of critical services, with tested restores.",
+  "Host game servers with Pterodactyl.",
+  "(also serves the website you are reading right now)",
+]
+tech = [
+  "docker compose",
+  "truenas",
+  "zfs",
+  "traefik",
+  "linux",
+]
+
+[[project]]
+role = "File system search engine"
+org = "Rust"
+bullets = [
+  "Command-line tool that indexes the files in a directory and searches their text.",
+]
+url = "https://github.com/NikolasDmn/rust-file-search-engine"
+
+[[project]]
+role = "Mathematical expression evaluator"
+org = "Rust"
+bullets = [
+  "Tokenizer, parser, syntax-tree visualiser and evaluator for mathematical expressions.",
+]
+url = "https://github.com/NikolasDmn/Math-Expression-Evaluator"
+
+[[project]]
+role = "IoT water bottle application"
+org = "Bluetooth · University of Twente, Module 05"
+bullets = [
+  "Application that talks to a connected water bottle.",
+]
+url = "https://www.youtube.com/watch?v=yA8FueqZLmI"
+
+[[project]]
+role = "TCP implementation and parser"
+org = "University of Twente, Module 03"
+bullets = [
+  "Implemented TCP and a parser for it.",
+]
+
+[[project]]
+role = "Othello game server and AI"
+org = "University of Twente, Module 02"
+bullets = [
+  "Game server and AI player for Othello.",
+]
+
+[[project]]
+role = "Recipes application"
+org = "React Native"
+bullets = [
+  "Mobile app that shows recipes from TheMealDB API.",
+]
+url = "https://github.com/NikolasDmn/recipes-app"
+
+[[skill]]
+name = "programming"
+items = "Embedded C, Python, Rust"
+
+[[skill]]
+name = "embedded"
+items = "STM32H7, STM32CubeMX HAL, FreeRTOS, CAN, PlatformIO, Arduino"
+
+[[skill]]
+name = "web"
+items = "HTML, CSS, JavaScript, Django, Tailwind, Bootstrap, WordPress, React Native"
+
+[[skill]]
+name = "infrastructure"
+items = "Docker Compose, TrueNAS SCALE, ZFS, Traefik, Cloudflare Tunnel, Uptime Kuma"
+
+[[seminar]]
+title = "Systems Engineering Seminar"
+org = "Demcon"
+
+[[seminar]]
+title = "Management Seminar"
+org = "Handstand"
+
+[[seminar]]
+title = "Soldering Workshop"
+org = "Benchmark"

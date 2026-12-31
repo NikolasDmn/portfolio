@@ -305,6 +305,7 @@ p + p { margin-top: 0.75rem; }
 .kv { display: grid; grid-template-columns: 12ch 1fr; row-gap: 0.15rem; }
 .kv dt { color: var(--dim); }
 .kv dt::after { content: " :"; }
+.kv.wide { grid-template-columns: 17ch 1fr; }
 
 ul.plain { list-style: none; }
 ul.plain li::before { content: "· "; color: var(--dim); }
@@ -387,7 +388,7 @@ ul.plain li::before { content: "· "; color: var(--dim); }
 @media (max-width: 640px) {
   body { font-size: 14px; }
   .statusbar .hints-extra { display: none; }
-  .kv { grid-template-columns: 1fr; }
+  .kv, .kv.wide { grid-template-columns: 1fr; }
   .kv dt::after { content: ":"; }
 
   /* full-bleed: the pane IS the screen, no outer strip */

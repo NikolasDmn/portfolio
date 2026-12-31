@@ -68,25 +68,37 @@ async function fetchJson(url) {
   return body;
 }
 
-async function renderExperience(root) {
-  try {
-    const data = await fetchJson("/api/experience");
-    root.innerHTML = data.entry
-      .map(
-        (e) => `
+// one timeline entry: a job, a degree or a project
+function entryHtml(e) {
+  const role = e.url ? `<a href="${esc(e.url)}">${esc(e.role)}</a>` : esc(e.role);
+  return `
       <div class="entry${/present|now/i.test(e.period) ? " current" : ""}">
         <div class="entry-head">
-          <span class="role">${esc(e.role)}</span>
+          <span class="role">${role}</span>
           <span class="period">${esc(e.period)}</span>
         </div>
-        <div><span class="org">${esc(e.org)}</span>${
-          e.location ? ` <span class="loc">· ${esc(e.location)}</span>` : ""
-        }</div>
+        <div><span class="org">${esc(e.org)}</span>${e.location ? ` <span class="loc">· ${esc(e.location)}</span>` : ""}</div>
         ${e.summary ? `<div class="dim">${esc(e.summary)}</div>` : ""}
         ${e.bullets?.length ? `<ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
         ${e.tech?.length ? `<div class="tech">${e.tech.map((t) => `<span>${esc(t)}</span>`).join(" ")}</div>` : ""}
-      </div>`
-      )
+      </div>`;
+}
+
+async function renderExperience(root) {
+  try {
+    const data = await fetchJson("/api/experience");
+    const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+    const rows = (list, key, value) =>
+      `<dl class="kv wide">${list.map((i) => `<dt>${esc(i[key])}</dt><dd>${esc(i[value])}</dd>`).join("")}</dl>`;
+    // every section after the jobs is optional in experience.toml
+    root.innerHTML = [
+      `<section>${data.entry.map(entryHtml).join("")}</section>`,
+      data.education && section("education", data.education.map(entryHtml).join("")),
+      data.project && section("projects", data.project.map((p) => entryHtml({ period: "", ...p })).join("")),
+      data.skill && section("skills", rows(data.skill, "name", "items")),
+      data.seminar && section("seminars and workshops", rows(data.seminar, "org", "title")),
+    ]
+      .filter(Boolean)
       .join("");
   } catch (err) {
     root.innerHTML = `<p class="notice err">error: ${esc(err.message)}</p>`;
