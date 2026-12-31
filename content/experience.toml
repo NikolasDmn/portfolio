@@ -29,7 +29,7 @@ bullets = [
 tech = ["harness design", "soldering", "power distribution", "CAN"]
 
 [[entry]]
-role = "Chief Embedded Engineer"
+role = "Lead Embedded Software Engineer"
 org = "RoboTeam Twente"
 period = "Sep 2025 — Sep 2026"
 location = "Enschede, NL · on-site"
